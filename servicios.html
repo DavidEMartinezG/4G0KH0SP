@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios | OFFICE AGOKHOSP</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/logo.png">
+    <link rel="shortcut icon" href="assets/logo.png">
+    <link rel="apple-touch-icon" href="assets/logo.png">
+    <style>
+        :root {
+            --bg-dark: #1c1a1c;
+            --bg-surface: #252224;
+            --accent: #fd763f;
+            --accent-hover: #e35d27;
+            --paper: #f6f4f2;
+            --white: #ffffff;
+            --ink: #1c1a1c;
+            --muted: #5c5759;
+            --line: rgba(28, 26, 28, 0.14);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--paper);
+            color: var(--ink);
+            line-height: 1.55;
+            overflow-x: hidden;
+        }
+
+        /* Navbar tipo cápsula flotante */
+        .nav-wrap {
+            position: sticky;
+            top: 12px;
+            z-index: 1000;
+            padding: 0 4%;
+        }
+
+        header {
+            max-width: 1240px;
+            margin: 0 auto;
+            background-color: rgba(28, 26, 28, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(253, 118, 63, 0.45);
+            border-radius: 16px;
+            padding: 10px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+            position: relative;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo-badge {
+            background-color: var(--white);
+            padding: 4px 12px;
+            border-radius: 10px;
+            border: 1.5px solid rgba(253, 118, 63, 0.85);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            -webkit-mask-image: radial-gradient(ellipse 96% 92% at 50% 50%, #000 78%, rgba(0,0,0,0.65) 100%);
+            mask-image: radial-gradient(ellipse 96% 92% at 50% 50%, #000 78%, rgba(0,0,0,0.65) 100%);
+        }
+
+        .logo img {
+            height: 44px;
+            width: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.96rem;
+            padding: 6px 2px;
+            border-bottom: 2px solid transparent;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        .nav-cta {
+            background-color: var(--accent);
+            color: var(--bg-dark) !important;
+            padding: 8px 16px !important;
+            border-radius: 9px;
+            border-bottom: none !important;
+            font-weight: 700 !important;
+        }
+
+        .nav-cta:hover {
+            background-color: var(--accent-hover);
+            color: var(--white) !important;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 28px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .menu-toggle .bar {
+            width: 100%;
+            height: 3px;
+            background-color: var(--white);
+            border-radius: 2px;
+        }
+
+        /* Encabezado técnico */
+        .page-hero {
+            max-width: 1240px;
+            margin: 26px auto 0;
+            padding: 0 4%;
+        }
+
+        .page-hero-box {
+            background:
+                linear-gradient(125deg, rgba(28, 26, 28, 0.96) 0%, rgba(37, 34, 36, 0.92) 100%),
+                repeating-linear-gradient(90deg, rgba(253, 118, 63, 0.06) 0 1px, transparent 1px 48px);
+            color: var(--white);
+            border-radius: 20px;
+            padding: 44px 42px;
+            border: 1px solid rgba(253, 118, 63, 0.35);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 24px;
+        }
+
+        .kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent);
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            margin-bottom: 12px;
+        }
+
+        .kicker::before {
+            content: "";
+            width: 18px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+
+        .page-hero-box h1 {
+            font-size: clamp(2rem, 3.8vw, 2.9rem);
+            line-height: 1.1;
+            margin-bottom: 10px;
+        }
+
+        .page-hero-box p {
+            color: #dcd6d3;
+            max-width: 680px;
+            font-size: 1.04rem;
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: var(--white);
+            border: 1px solid rgba(253, 118, 63, 0.45);
+            padding: 9px 16px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background-color: var(--accent);
+            color: var(--bg-dark);
+            border-color: var(--accent);
+        }
+
+        /* Índice de 9 áreas */
+        .services-wrap {
+            max-width: 1240px;
+            margin: 38px auto 0;
+            padding: 0 4%;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            border: 1px solid var(--line);
+            border-top: 4px solid var(--bg-dark);
+            border-radius: 16px;
+            padding: 28px 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-top-color: var(--accent);
+            box-shadow: 0 12px 26px rgba(28, 26, 28, 0.08);
+        }
+
+        .service-card.is-hidden {
+            display: none;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .area-code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--accent-hover);
+        }
+
+        .group-pill {
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--bg-dark);
+            background-color: var(--paper);
+            border: 1px solid var(--line);
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+
+        .service-card h2 {
+            font-size: 1.24rem;
+            color: var(--bg-dark);
+            margin-bottom: 8px;
+        }
+
+        .service-card p {
+            color: var(--muted);
+            font-size: 0.96rem;
+            margin-bottom: 14px;
+        }
+
+        .scope-list {
+            list-style: none;
+            border-top: 1px solid var(--line);
+            padding-top: 12px;
+        }
+
+        .scope-list li {
+            font-size: 0.9rem;
+            color: #3f3a3c;
+            padding-left: 18px;
+            position: relative;
+            margin-bottom: 6px;
+        }
+
+        .scope-list li::before {
+            content: "▪";
+            color: var(--accent);
+            position: absolute;
+            left: 0;
+        }
+
+        .card-footer-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            color: var(--bg-dark);
+            font-weight: 700;
+            font-size: 0.92rem;
+            padding-top: 10px;
+            border-top: 1px dashed var(--line);
+            transition: color 0.2s ease;
+        }
+
+        .card-footer-link:hover {
+            color: var(--accent-hover);
+        }
+
+        /* Nota técnica de condiciones */
+        .notes-wrap {
+            max-width: 1240px;
+            margin: 44px auto 0;
+            padding: 0 4%;
+        }
+
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .note-card {
+            background-color: var(--white);
+            border: 1px solid var(--line);
+            border-left: 5px solid var(--accent);
+            border-radius: 14px;
+            padding: 26px 28px;
+        }
+
+        .note-card h3 {
+            color: var(--bg-dark);
+            font-size: 1.18rem;
+            margin-bottom: 8px;
+        }
+
+        .note-card p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        /* Cierre */
+        .dispatch-band {
+            max-width: 1240px;
+            margin: 48px auto 64px;
+            padding: 0 4%;
+        }
+
+        .dispatch-box {
+            background-color: var(--bg-dark);
+            color: var(--white);
+            border-radius: 20px;
+            padding: 36px 40px;
+            border-left: 6px solid var(--accent);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .dispatch-box h2 {
+            font-size: 1.65rem;
+            margin-bottom: 6px;
+        }
+
+        .dispatch-box p {
+            color: #d6d0cd;
+            max-width: 660px;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--bg-dark);
+            text-decoration: none;
+            font-weight: 700;
+            padding: 13px 26px;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            color: var(--white);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-dark);
+            color: var(--white);
+            padding: 52px 4% 24px;
+            border-top: 3px solid var(--accent);
+        }
+
+        .footer-content {
+            max-width: 1240px;
+            margin: 0 auto 32px;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr;
+            gap: 32px;
+        }
+
+        .footer-col .logo-badge {
+            margin-bottom: 14px;
+        }
+
+        .footer-col img {
+            height: 40px;
+        }
+
+        .footer-col h4 {
+            color: var(--accent);
+            margin-bottom: 14px;
+            font-size: 1.05rem;
+        }
+
+        .footer-col p {
+            color: #dcd6d3;
+            font-size: 0.94rem;
+            margin-bottom: 8px;
+        }
+
+        .footer-bottom {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            text-align: center;
+            color: #a6a09e;
+            font-size: 0.88rem;
+        }
+
+        /* Responsividad */
+        @media (max-width: 1024px) {
+            .services-grid,
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .logo img {
+                height: 38px;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            nav {
+                position: absolute;
+                top: calc(100% + 10px);
+                left: 0;
+                width: 100%;
+                background-color: var(--bg-dark);
+                border: 1px solid rgba(253, 118, 63, 0.4);
+                border-radius: 14px;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.35s ease;
+            }
+
+            nav.active {
+                max-height: 320px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 0;
+                padding: 8px 0;
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 13px 20px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            .nav-cta {
+                margin: 10px 20px 6px;
+                text-align: center;
+            }
+
+            .page-hero-box,
+            .dispatch-box {
+                padding: 28px 22px;
+            }
+
+            .notes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav-wrap">
+        <header>
+            <a href="index.html" class="logo">
+                <span class="logo-badge">
+                    <img src="assets/logo.png" alt="Logo OFFICE AGOKHOSP">
+                </span>
+            </a>
+
+            <div class="menu-toggle" id="mobile-menu" aria-label="Abrir menú">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+
+            <nav id="nav-menu">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                    <li><a href="servicios.html" class="active">Servicios</a></li>
+                    <li><a href="contacto.html" class="nav-cta">Contacto</a></li>
+                </ul>
+            </nav>
+        </header>
+    </div>
+
+    <section class="page-hero">
+        <div class="page-hero-box">
+            <div>
+                <span class="kicker">Catálogo y Operación</span>
+                <h1>Servicios · 9 Áreas de Actividad</h1>
+                <p>Comercialización al por mayor, intermediación por comisión o consignación, suministros de obra y oficina, maquinaria industrial y arrendamiento sin conductor.</p>
+            </div>
+            <div class="filter-bar" role="tablist">
+                <button type="button" class="filter-btn active" data-filter="all">Todas (9)</button>
+                <button type="button" class="filter-btn" data-filter="suministro">Suministro</button>
+                <button type="button" class="filter-btn" data-filter="intermediacion">Intermediación</button>
+                <button type="button" class="filter-btn" data-filter="arrendamiento">Arrendamiento</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="services-wrap">
+        <div class="services-grid">
+            <!-- 01 -->
+            <article class="service-card" data-group="intermediacion">
+                <div>
+                    <div class="card-top">
+                        <span class="area-code">ÁREA 01</span>
+                        <span class="group-pill">Intermediación</span>
+                    </div>
+                    <h2>Intermediación comercial</h2>
+                    <p>Gestión y vinculación de operaciones comerciales entre proveedores y compradores de productos al por mayor.</p>
+                    <ul class="scope-list">
+                        <li>Alineación de requerimientos y volúmenes</li>
+                        <li>Acompañamiento en negociaciones B2B</li>
+                    </ul>
+                </div>
+                <a href="contacto.html?area=Intermediacion+comercial" class="card-footer-link">Cotizar área 01 &rarr;</a>
+            </article>
+
+            <!-- 02 -->
+            <article class="service-card" data-group="suministro">
+                <div>
+                    <div class="card-top">
+                        <span class="area-code">ÁREA 02</span>
+                        <span class="group-pill">Suministro</span>
+                    </div>
+                    <h2>Comercialización de materias primas</h2>
+                    <p>Suministro de materiales e insumos destinados a diferentes procesos industriales y productivos.</p>
+                    <ul class="scope-list">
+                        <li>Abasto continuo para líneas de producción</li>
+                        <li>Requisiciones por lote o contrato</li>
+                    </ul>
+                </div>
+                <a href="contacto.html?area=Materias+primas" class="card-footer-link">Cotizar área 02 &rarr;</a>
+            </article>
+
+            <!-- 03 -->
+            <article class="service-card" data-group="intermediacion">
+                <div>
+                    <div class="card-top">
+                        <span class="area-code">ÁREA 03</span>
+                        <span class="group-pill">Intermediación</span>
+                    </div>
+                    <h2>Venta por comisión y consignación</h2>
+                    <p>Gestión de operaciones comerciales mediante esquemas de comisión y consignación de mercancías.</p>
+                    <ul class="scope-list">
+                        <li>Alternativas flexibles de colocación</li>
+                        <li>Control documental por operación</li>
+                    </ul>
+                </div>
+                <a href="contacto.html?area=Comision+y+consignacion" class="card-footer-link">Cotizar área 03 &rarr;</a>
+            </article>
+
+            <!-- 04 -->
+            <article class="service-card" data-group="suministro">
+                <div>
+                    <div class="card-top">
+                        <span class="area-code">ÁREA 04</span>
+                        <span class="group-pill">Suministro</span>
+                    </div>
+                    <h2>Suministro de materiales para la construcción</h2>
+                    <p>Comercialización al por mayor de cemento, tabique y grava para proyectos de infraestructura y edificación.</p>
+                    <ul class="scope-list">
+                        <li>Cemento, tabique y grava al mayoreo</li>
+                        <li>Soporte a frentes de obra activos</li>
+                    </ul>
+                </div>
+                <a href="contacto.html?area=Materiales+de+construccion" class="card-footer-link">Cotizar área 04 &rarr;</a>
+            </article>
+
+            <!-- 05 -->
+            <article class="service-card" data-group="suministro">
+                <div>
+                    <div class="card-top">
+                        <span class="area-code">ÁREA 05</span>
+                        <span class="group-pill">Suministro</span>
+                    </div>
+                    <h2>Suministro de papelería y artículos de oficina</h2>
+                    <p>Comercialización de productos destinados a actividades escolares, administrativas y empresariales.</p>
+                    <ul class="scope-list">
+                        <li>Reposición periódica para oficinas</li>
+                        <li>Paquetes para centros de trabajo y planteles</li>
+                    </ul>
+                </div>
+                <a href="contacto.html?area=Papeleria+y+oficina" class="card-footer-link">Cotizar área 05 &rarr;</a>
+            </article>
+
+            <!-- 06 -->
+            <article class="service-card" data-group="suministro">
+                <div>
+                    <div class="card-top">
+                        <span class="area-code">ÁREA 06</span>
+                        <span class="group-pill">Suministro</span>
+                    </div>
+                    <h2>Materiales complementarios para la construcción</h2>
+                    <p>Abastecimiento de diversos materiales e insumos para proyectos constructivos, excepto madera.</p>
+                    <ul class="scope-list">
+                        <li>Cobertura de insumos auxiliares de obra</li>
+                        <li>Alcance definido sin comercialización de madera</li>
+                    </ul>
+                </div>
+                <a href="contacto.html?area=Materiales+complementarios" class="card-footer-link">Cotizar área 06 &rarr;</a>
+            </article>
+
+            <!-- 07 -->
+            <article class="service-card" data-group="arrendamiento">
+                <div>
+                    <div class="card-top">
+                        <span class="area-code">ÁREA 07</span>
+                        <span class="group-pill">Arrendamiento</span>
+                    </div>
+                    <h2>Arrendamiento de maquinaria especializada</h2>
+                    <p>Alquiler de maquinaria para proyectos de construcción, minería y actividades forestales.</p>
+                    <ul class="scope-list">
+                        <li>Esquemas por etapa o duración de obra</li>
+                        <li>Enfoque en continuidad operativa en campo</li>
+                    </ul>
+                </div>
+                <a href="contacto.html?area=Maquinaria+especializada" class="card-footer-link">Cotizar área 07 &rarr;</a>
+            </article>
+
+            <!-- 08 -->
+            <article class="service-card" data-group="arrendamiento">
+                <div>
+                    <div class="card-top">
+                        <span class="area-code">ÁREA 08</span>
+                        <span class="group-pill">Arrendamiento</span>
+                    </div>
+                    <h2>Arrendamiento de unidades de carga</h2>
+                    <p>Alquiler de camiones de carga sin conductor para reforzar la logística de tu empresa.</p>
+                    <ul class="scope-list">
+                        <li>Operación con operadores propios del cliente</li>
+                        <li>Flexibilidad para picos de distribución</li>
+                    </ul>
+                </div>
+                <a href="contacto.html?area=Unidades+de+carga" class="card-footer-link">Cotizar área 08 &rarr;</a>
+            </article>
+
+            <!-- 09 -->
+            <article class="service-card" data-group="suministro">
+                <div>
+                    <div class="card-top">
+                        <span class="area-code">ÁREA 09</span>
+                        <span class="group-pill">Suministro</span>
+                    </div>
+                    <h2>Comercialización de maquinaria y equipo industrial</h2>
+                    <p>Suministro de maquinaria y equipamiento destinado a la industria manufacturera.</p>
+                    <ul class="scope-list">
+                        <li>Evaluación según capacidad de planta</li>
+                        <li>Atención a proyectos de expansión</li>
+                    </ul>
+                </div>
+                <a href="contacto.html?area=Maquinaria+industrial" class="card-footer-link">Cotizar área 09 &rarr;</a>
+            </article>
+        </div>
+    </section>
+
+    <section class="notes-wrap">
+        <div class="notes-grid">
+            <div class="note-card">
+                <h3>Alcance en Construcción</h3>
+                <p>El suministro abarca materiales base (cemento, tabique y grava) y materiales complementarios para obra, excluyendo expresamente la comercialización de madera.</p>
+            </div>
+            <div class="note-card">
+                <h3>Arrendamiento Sin Conductor</h3>
+                <p>Tanto la maquinaria especializada (construcción, minería y forestal) como las unidades de carga se gestionan bajo esquemas de alquiler sin conductor.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="dispatch-band">
+        <div class="dispatch-box">
+            <div>
+                <h2>¿Requieres combinar suministro y arrendamiento?</h2>
+                <p>Atención en Blvd. José Sarmiento #367 Int. 6, Col. Virreyes Obrera, Saltillo, Coahuila · 844-502-8427 · Agok.shop@outlook.com</p>
+            </div>
+            <a href="contacto.html" class="btn-primary">Ir a contacto y mapa</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <span class="logo-badge">
+                    <img src="assets/logo.png" alt="Logo OFFICE AGOKHOSP">
+                </span>
+                <p>Soluciones de abastecimiento, intermediación comercial y arrendamiento para el desarrollo de proyectos empresariales e industriales.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <p>📞 844-502-8427</p>
+                <p>✉️ Agok.shop@outlook.com</p>
+            </div>
+            <div class="footer-col">
+                <h4>Dirección</h4>
+                <p>📍 Blvd. José Sarmiento #367 Int. 6</p>
+                <p>Col. Virreyes Obrera</p>
+                <p>Saltillo, Coahuila.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 OFFICE AGOKHOSP. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navMenu = document.getElementById('nav-menu');
+        mobileMenu.addEventListener('click', () => navMenu.classList.toggle('active'));
+
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const serviceCards = document.querySelectorAll('.service-card');
+
+        filterButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.dataset.filter;
+                serviceCards.forEach((card) => {
+                    const match = filter === 'all' || card.dataset.group === filter;
+                    card.classList.toggle('is-hidden', !match);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
